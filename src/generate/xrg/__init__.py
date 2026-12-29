@@ -25,6 +25,10 @@ if platform.system() == "Windows":
 elif platform.system() == "Linux":
     # TODO: don't hardcode this file name
     lib_clang = resource_filename("xrg", "libclang-12.so")
+elif platform.system() == "Darwin":
+    # Not copied by CMake: normally the file does not exist, and the library
+    # bundled in the "libclang" pip package is used instead
+    lib_clang = resource_filename("xrg", "libclang.dylib")
 else:
     raise NotImplementedError
 if os.path.isfile(lib_clang):

@@ -1,4 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
+# macOS binaries are universal. These must be set before project(), and are ignored elsewhere.
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "")
 project(PyOpenXr LANGUAGES CXX)
 
 # Keep extraneous variables out of the cmake interface
@@ -40,6 +43,8 @@ endif()
 # NOTE: keep these XR_ARCH folder names in sync with xr.platform_folder.py
 if (WIN32)
     set(XR_ARCH "windows_x86_64")
+elseif(APPLE)
+    set(XR_ARCH "macos_universal")
 elseif(ANDROID_ABI MATCHES "arm64")
     set(XR_ARCH "android_arm_v8a")
     add_link_options(-Wl,-z,max-page-size=16384)

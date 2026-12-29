@@ -108,6 +108,9 @@ endif()
 ### Find libclang shared library ###
 ####################################
 
+# On macOS, use the library from the "libclang" pip package: an Xcode or
+# Homebrew libclang may not match the version of its python bindings.
+if (NOT APPLE)
 find_file(LIBCLANG_SHARED_LIBRARY
     NAMES libclang.dll libclang.so libclang.dylib
     HINTS
@@ -120,6 +123,7 @@ find_file(LIBCLANG_SHARED_LIBRARY
     NO_CMAKE_FIND_ROOT_PATH
     DOC "The 64-bit(?) libclang shared library file (https://releases.llvm.org/download.html)"
 )
+endif()
 if (EXISTS "${LIBCLANG_SHARED_LIBRARY}")
     get_filename_component(LIBCLANG_NAME ${LIBCLANG_SHARED_LIBRARY} NAME)
     # Use COPY_FILE to copy real file not just symlink
@@ -321,6 +325,12 @@ function(generate_source GENERATOR OUTPUT OUT_DIR)
 endfunction()
 
 set(ENV{PYTHONPATH} "${CMAKE_CURRENT_SOURCE_DIR}")
+if (APPLE)
+    # The pip libclang has no default system include path on macOS
+    find_path(VULKAN_HEADERS_DIR NAMES vulkan/vulkan.h DOC "Folder containing vulkan/vulkan.h")
+    execute_process(COMMAND xcrun --show-sdk-path OUTPUT_VARIABLE MACOS_SDK OUTPUT_STRIP_TRAILING_WHITESPACE)
+    set(ENV{CPATH} "${MACOS_SDK}/usr/include:${VULKAN_HEADERS_DIR}")
+endif()
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/generate_version.py ${CMAKE_CURRENT_BINARY_DIR}/ @ONLY)
 generate_source("${CMAKE_CURRENT_BINARY_DIR}/generate_version.py" "version.py" "")
 
@@ -332,6 +342,8 @@ generate_source("generate_functions.py" "functions.py" "")
 if(WIN32)
     generate_source("generate_windows_platform.py" "windows.py" "platform")
     # generate_source("generate_android_platform.py" "android.py" "platform")
+elseif(APPLE)
+    generate_source("generate_macos_platform.py" "macos.py" "platform")
 else()
     generate_source("generate_linux_platform.py" "linux.py" "platform")
     generate_source("generate_android_platform.py" "android.py" "platform")

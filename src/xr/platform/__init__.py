@@ -14,5 +14,9 @@ elif platform.system() == "Android":
     from .android import *
     from . import android
     __all__ += android.__all__
+elif platform.system() == "Darwin":
+    from .macos import *
+    from . import macos
+    __all__ += macos.__all__
 else:
     raise NotImplementedError
