@@ -35,6 +35,32 @@ Explore the complete working example
 [`hello_xr.py`](https://github.com/cmbruns/pyopenxr_examples/examples)
 for a hands-on introduction.
 
+## 🍎 macOS
+
+The package includes a universal (arm64 and x86_64) OpenXR loader, but macOS has no OpenXR runtime of its own.
+One that works is [MetalVR](https://github.com/metalsharp/MetalVR), on Apple silicon. Its release archive contains the
+server (`metalvrd`) and a runtime for Windows programs only, so build the macOS runtime from the source of the
+same version:
+
+```bash
+git clone --branch v0.4.0 https://github.com/metalsharp/MetalVR.git
+git clone --branch release-1.1.65 https://github.com/KhronosGroup/OpenXR-SDK.git
+cmake -S MetalVR -B MetalVR/build -DOPENXR_INCLUDE_DIR=$PWD/OpenXR-SDK/include
+cmake --build MetalVR/build --target metalvr_openxr
+export XR_RUNTIME_JSON=$PWD/MetalVR/build/runtime/metalvr_openxr.json
+```
+
+Start the server, here with a simulated headset, then run a program:
+
+```bash
+metalvrd --driver sim &
+pip install "pyopenxr[metal]"
+python examples/xr_examples/pink_world_metal.py
+```
+
+OpenXR has no OpenGL support on macOS, so the OpenGL examples and `xr.utils.gl` do not work there. Use Metal,
+through `xr.utils.metal`.
+
 ## Pythonic naming conventions
 
 | symbol      | Python example                       | C example                             |

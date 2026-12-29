@@ -20,15 +20,15 @@ def create_graphics_binding(context_provider: GraphicsContextProvider) -> Graphi
     try:
         from .egl_util import EGLGraphicsBinding
         return EGLGraphicsBinding(context_provider)
-    except AttributeError:
+    except (AttributeError, ImportError):
         pass
     try:
         return WGLGraphicsBinding(context_provider)
-    except AttributeError:
+    except (AttributeError, ImportError):
         pass
     try:
         return GLXGraphicsBinding(context_provider)
-    except AttributeError:
+    except (AttributeError, ImportError):
         pass
     raise RuntimeError("No supported graphics backend found.")
 

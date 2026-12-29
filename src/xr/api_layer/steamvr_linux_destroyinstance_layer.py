@@ -29,7 +29,10 @@ class SteamVrLinuxDestroyInstanceLayer(xr.DynamicApiLayerBase):
     ) -> xr.Result:
         # Dereference the next_info field for easier calling.
         next_info = api_layer_info.contents.next_info.contents
-        self.nextXrGetInstanceProcAddr = next_info.next_get_instance_proc_addr
+        # Copy the function pointer: the field itself refers to loader memory that is
+        # only valid during this call.
+        self.nextXrGetInstanceProcAddr = cast(
+            next_info.next_get_instance_proc_addr, xr.PFN_xrGetInstanceProcAddr)
         # Let the instance be created.
         result = next_info.next_create_api_layer_instance(info, api_layer_info, instance)
         if xr.failed(result):

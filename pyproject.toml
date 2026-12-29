@@ -22,6 +22,7 @@ classifiers = [
     "Environment :: Win32 (MS Windows)",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
+    "Operating System :: MacOS :: MacOS X",
     "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3 :: Only",
@@ -42,11 +43,13 @@ packages = [
     "xr.api_layer.android_arm_v8a",
     "xr.api_layer.linux_aarch64",
     "xr.api_layer.linux_x86_64",
+    "xr.api_layer.macos_universal",
     "xr.api_layer.windows_x86_64",
     "xr.library",
     "xr.library.android_arm_v8a",
     "xr.library.linux_aarch64",
     "xr.library.linux_x86_64",
+    "xr.library.macos_universal",
     "xr.library.windows_x86_64",
     "xr.platform",
     "xr.utils",
@@ -55,7 +58,7 @@ packages = [
 ]
 
 [tool.setuptools.package-data]
-"*" = ["*.dll", "*.so", "*.json"]
+"*" = ["*.dll", "*.dylib", "*.so", "*.json"]
 
 [project.optional-dependencies]
 generate = ["clang"]
@@ -72,6 +75,7 @@ dev = [
     "twine",
 ]
 glfw = ["glfw"]
+metal = ["pyobjc-framework-Metal"]
 pyside = ["PySide6"]
 
 [tool.setuptools.dynamic]

@@ -7,9 +7,11 @@ if (WIN32)
         DESTINATION ${CMAKE_SOURCE_DIR}/src/xr/api_layer/${XR_ARCH}
     )
 else()
-    set_target_properties(XrApiLayer_python PROPERTIES
-        LINK_FLAGS "-Wl,-Bsymbolic,--exclude-libs,ALL"
-    )
+    if (NOT APPLE)
+        set_target_properties(XrApiLayer_python PROPERTIES
+            LINK_FLAGS "-Wl,-Bsymbolic,--exclude-libs,ALL"
+        )
+    endif()
     install(
         TARGETS XrApiLayer_python
         DESTINATION ${CMAKE_SOURCE_DIR}/src/xr/api_layer/${XR_ARCH}

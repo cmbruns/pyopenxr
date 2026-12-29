@@ -11,6 +11,10 @@ def platform_folder() -> tuple[str, str]:
     if platform.system() == "Windows":
         return "windows_x86_64", "dll"
 
+    # macOS? (universal binaries, so check before testing the machine type)
+    if platform.system() == "Darwin":
+        return "macos_universal", "dylib"
+
     # Android?
     try:
         sys.getandroidapilevel()
